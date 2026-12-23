@@ -1,0 +1,73 @@
+/* I pianeti in scala: tutti in fila, con la luce del Sole che arriva da sinistra. */
+.planet-scale {
+  --largest-planet: 9rem;
+  position: relative;
+  margin: 0;
+}
+
+/* Sugli schermi stretti il pianeta più grande è più piccolo, e con lui tutti gli altri. */
+@media (max-width: 40rem) {
+  .planet-scale {
+    --largest-planet: 5rem;
+  }
+}
+
+.planet-scale::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -10rem;
+  width: 30rem;
+  background: radial-gradient(ellipse at left center, #ffc35c66, transparent 65%);
+  pointer-events: none;
+}
+
+.planet-scale ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 1.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-scale li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.5rem;
+  text-align: center;
+}
+
+/* Ogni pianeta sta al centro di uno spazio alto quanto il più grande, così i nomi restano in fila. */
+.planet-scale-sky {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--largest-planet);
+}
+
+/* Gli anelli di Saturno escono dal pianeta: un po' di spazio ai lati. */
+.planet-scale .planet-saturno {
+  margin-inline: calc(var(--largest-planet) * 0.3);
+}
+
+.planet-scale-name {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.planet-scale-value {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.planet-scale figcaption {
+  margin-top: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}

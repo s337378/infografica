@@ -1,0 +1,32 @@
+/* Il ritratto di un pianeta: la luce da sinistra, l'ombra a destra e un alone del suo colore. */
+.planet-glyph {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, #ffffffb0, transparent 42%),
+    radial-gradient(circle at 72% 74%, #000000b0, transparent 62%),
+    var(--planet-color);
+  box-shadow: 0 0 2rem color-mix(in srgb, var(--planet-color) 30%, transparent);
+}
+
+/* Giove e Saturno hanno anche le fasce delle loro nubi, sotto la luce e l'ombra. */
+.planet-giove.planet-glyph,
+.planet-saturno.planet-glyph {
+  background:
+    radial-gradient(circle at 30% 28%, #ffffffa0, transparent 42%),
+    radial-gradient(circle at 72% 74%, #000000b0, transparent 62%),
+    repeating-linear-gradient(172deg, transparent 0 10%, #5a2d0a33 10% 16%, transparent 16% 22%),
+    var(--planet-color);
+}
+
+/* Gli anelli di Saturno: un'ellisse inclinata, più larga del pianeta. */
+.planet-saturno.planet-glyph::after {
+  content: '';
+  position: absolute;
+  inset: 38% -42%;
+  border: 0.18rem solid #f2d48ab0;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}

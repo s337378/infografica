@@ -1,0 +1,108 @@
+/* Le orbite: il disegno a sinistra, il contatore e la legenda a destra sugli schermi larghi. */
+.orbits {
+  display: grid;
+  gap: 2rem 3rem;
+  align-items: center;
+}
+
+@media (min-width: 50rem) {
+  .orbits {
+    grid-template-columns: minmax(0, 30rem) 1fr;
+  }
+}
+
+.orbits svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.orbits-side {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1rem;
+}
+
+/* Il contatore dei giorni: un numero grande, con le cifre tutte della stessa larghezza. */
+.orbits-days {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.orbits-days strong {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La legenda: il nome di ogni pianeta con un pallino del suo colore. */
+.orbits-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.35rem 1.5rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orbits-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.orbits-legend li::before {
+  content: '';
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--planet-color);
+}
+
+.orbits-legend .unit {
+  font-weight: 400;
+}
+
+/* Il disegno: il Sole che brilla, le orbite tratteggiate, i pianeti nei loro colori. */
+.orbits .sun {
+  fill: var(--color-sun);
+  filter: drop-shadow(0 0 10px #ffb347);
+}
+
+.orbits .orbit {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-dasharray: 2 4;
+}
+
+.orbits .planet {
+  fill: var(--planet-color);
+}
+
+.orbits-side h3 {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+}
+
+.orbits-side p {
+  margin: 0;
+}
+
+.orbits audio {
+  width: 100%;
+  max-width: 22rem;
+}

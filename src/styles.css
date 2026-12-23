@@ -1,0 +1,782 @@
+/* Il carattere dei titoli, installato con npm: Vite lo trova nella cartella node_modules. */
+@import '@fontsource-variable/fraunces';
+
+/* I colori e i caratteri dell'infografica: il cielo di notte, il giallo del Sole e un carattere da
+   rivista per i titoli. */
+:root {
+  color-scheme: dark;
+  --color-background: #05070f;
+  --color-surface: #0c1224;
+  --color-raised: #141c36;
+  --color-border: #232d4d;
+  --color-control: #5c6ba3;
+  --color-text: #f1f3fb;
+  --color-muted: #a3acc9;
+  --color-accent: #8fcbff;
+  --color-sun: #ffc35c;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.25rem 1rem 3rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+header,
+main,
+footer {
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 1;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+h3 {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* La riga piccola sopra un titolo, in maiuscolo e nel giallo del Sole. */
+.kicker {
+  margin: 0 0 0.75rem;
+  color: var(--color-sun);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* L'apertura della pagina, e i paragrafi che introducono: più grandi e attenuati. */
+.hero {
+  padding: 4rem 0 0;
+}
+
+.intro {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  color: var(--color-muted);
+  font-size: 1.2rem;
+}
+
+/* Le sezioni: niente riquadri, ma una linea sottile e tanto spazio. */
+section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* L'elenco dei pianeti diventa una griglia di schede. */
+.planet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* La scheda di un pianeta: il nome con il carattere dei titoli, il tipo piccolo e in maiuscolo. */
+.planet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.2rem;
+  padding: 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background-color: var(--color-raised);
+}
+
+.planet-card h3 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.planet-kind {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Le tabelle: righe sottili, intestazioni piccole e in maiuscolo, numeri allineati a destra. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  margin-bottom: 0.75rem;
+  color: var(--color-muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+}
+
+thead th {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+
+th[scope='row'],
+thead th:first-child {
+  text-align: left;
+}
+
+tbody th[scope='row'] {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.planet-stat {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.planet-stat strong {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Il pianeta più grande: un bordo e un'etichetta nel giallo del Sole. */
+.planet-card.is-largest {
+  border-color: var(--color-sun);
+}
+
+.badge {
+  margin: 0.5rem 0 0;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-sun);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* I campi della ricerca: leggeri, con una linea sotto il valore e il nome piccolo sopra. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+input,
+select,
+button {
+  height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--color-control);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.filters input,
+.filters select {
+  padding: 0 0.25rem;
+  border: none;
+  border-bottom: 1px solid var(--color-muted);
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--color-muted);
+}
+
+.planet-count {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}
+
+/* Il colore di ogni pianeta, in una variabile che vale dentro l'elemento con la sua classe. */
+.planet-mercurio {
+  --planet-color: #aab4d4;
+}
+
+.planet-venere {
+  --planet-color: #ece2c4;
+}
+
+.planet-terra {
+  --planet-color: #7cc4ff;
+}
+
+.planet-marte {
+  --planet-color: #ff8060;
+}
+
+.planet-giove {
+  --planet-color: #e8a96f;
+}
+
+.planet-saturno {
+  --planet-color: #f2d48a;
+}
+
+.planet-urano {
+  --planet-color: #8ee3de;
+}
+
+.planet-nettuno {
+  --planet-color: #6f8dff;
+}
+
+/* Il cielo: sei stelle ripetute su tutta la pagina, e un alone azzurro in alto. */
+body {
+  margin: 0;
+  padding: 1.25rem 1rem 3rem;
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 40px, #ffffffb0, transparent),
+    radial-gradient(1px 1px at 160px 110px, #ffffff80, transparent),
+    radial-gradient(1px 1px at 270px 30px, #ffffff70, transparent),
+    radial-gradient(1.5px 1.5px at 360px 190px, #ffffff90, transparent),
+    radial-gradient(1px 1px at 90px 240px, #ffffff60, transparent),
+    radial-gradient(1px 1px at 220px 270px, #ffffff70, transparent),
+    radial-gradient(ellipse 70rem 34rem at 50% -14rem, #1a2754, transparent);
+  background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+  background-size: 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 100% 100%;
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Il numero d'ordine sopra il titolo di ogni sezione della pagina: 01, 02, … */
+main {
+  counter-reset: section;
+}
+
+main > section > h2::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-sun);
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.planet-card .planet-glyph {
+  margin-bottom: 1rem;
+}
+
+/* Il pianeta più grande: un bordo e un'etichetta nel suo colore. */
+.planet-card.is-largest {
+  border-color: var(--planet-color);
+}
+
+.badge {
+  margin: 0.5rem 0 0;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--planet-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Nelle righe con la classe di un pianeta, un pallino del suo colore prima del nome. */
+tr[class] > th[scope='row']::before {
+  content: '';
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--planet-color);
+}
+
+/* Un gruppo di pulsanti, con quello scelto nel giallo del Sole. */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--color-sun);
+  background-color: var(--color-sun);
+  color: var(--color-background);
+}
+
+/* La casella da spuntare: accanto al suo testo, che qui non è piccolo né in maiuscolo. */
+.filters .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Caselle e pulsanti di opzione: della loro misura, nel giallo del Sole. */
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  accent-color: var(--color-sun);
+}
+
+/* La misura del grafico: le voci in fila, con la scelta sottolineata nel giallo del Sole. */
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.choice-group legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.choice-group label {
+  position: relative;
+  margin-bottom: -1px;
+  padding: 0.5rem 0 0.6rem;
+  border-bottom: 3px solid transparent;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Il pulsante di opzione resta per la tastiera e i lettori di schermo, ma non si vede. */
+.choice-group input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice-group label:has(:checked) {
+  border-bottom-color: var(--color-sun);
+  color: var(--color-text);
+}
+
+.choice-group label:has(:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Un interruttore acceso, con aria-pressed, nel giallo del Sole. */
+button[aria-pressed='true'] {
+  border-color: var(--color-sun);
+  background-color: var(--color-sun);
+  color: var(--color-background);
+}
+
+.explorer {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 50rem) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+  }
+
+  .planet-panel {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.explorer .planet-list {
+  margin: 0;
+}
+
+.planet-card.is-selected {
+  outline: 2px solid var(--planet-color);
+  outline-offset: 3px;
+}
+
+.planet-card button {
+  margin-top: auto;
+  height: 2rem;
+  padding: 0 0.8rem;
+  font-size: 0.85rem;
+}
+
+.planet-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background-color: var(--color-surface);
+}
+
+.planet-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.planet-panel p {
+  color: var(--color-muted);
+}
+
+.planet-panel button {
+  margin-top: 1rem;
+}
+
+/* I numeri del pianeta, uno per riga: il nome a sinistra e il valore a destra. */
+.planet-facts {
+  margin: 0;
+}
+
+.planet-facts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.planet-facts dt {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.planet-facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+/* L'unità di misura accanto a un numero: più piccola e attenuata. */
+.unit {
+  color: var(--color-muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+}
+
+/* I due pulsanti della scheda, uno accanto all'altro e in fondo. */
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.card-buttons button {
+  height: 2rem;
+  padding: 0 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* Il confronto, sotto le schede, e il suo pulsante. */
+.explorer + h3 {
+  margin: 3rem 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.comparison button {
+  margin-top: 1rem;
+}
+
+/* Il nome del sito in cima a ogni pagina, con un piccolo Sole davanti. */
+.site-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-title a::before {
+  content: '';
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff4cf, var(--color-sun) 60%);
+  box-shadow: 0 0 1rem #ffc35c99;
+}
+
+/* Il nome nella scheda è un collegamento, ma con il colore del titolo. */
+.planet-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.planet-card h3 a:hover {
+  text-decoration: underline;
+}
+
+/* I numeri di un pianeta: una griglia di valori grandi, ognuno con il suo nome sopra. */
+.planet-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0;
+}
+
+.planet-facts div {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--planet-color);
+}
+
+.planet-facts dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.planet-facts dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nel pannello, stretto, i numeri restano in righe: il nome a sinistra e il valore a destra. */
+.planet-panel .planet-facts {
+  display: block;
+}
+
+.planet-panel .planet-facts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.planet-panel .planet-facts dt {
+  font-size: 0.7rem;
+}
+
+.planet-panel .planet-facts dd {
+  margin: 0;
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+/* La pagina di un pianeta: il ritratto grande accanto al nome. */
+.planet-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding: 3.5rem 0 3rem;
+}
+
+.planet-hero h1 {
+  margin: 0;
+}
+
+.planet-page .unit {
+  font-size: 0.95rem;
+}
+
+/* I collegamenti tra le pagine dei pianeti, in fila, con il carattere dei titoli. */
+.planet-page nav {
+  margin-top: 3rem;
+}
+
+.planet-page nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-page nav a {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.planet-page nav a:hover {
+  text-decoration: underline;
+}
+
+/* Il focus della tastiera, ben visibile su ogni elemento. */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* main e i titoli ricevono il focus solo dal codice o da «Vai al contenuto»: niente contorno. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+/* Il collegamento per saltare al contenuto: compare solo quando riceve il focus. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.orbits-video {
+  margin: 0;
+}
+
+.orbits-video video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: 1rem;
+  background-color: #000;
+}
+
+.orbits-video figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* I controlli del lettore, sotto il video, con la barra della posizione che prende lo spazio libero. */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 640px;
+  margin-top: 0.75rem;
+}
+
+.player input[type='range'] {
+  flex: 1 1 8rem;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  accent-color: var(--color-sun);
+}
+
+.player-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.planet-sounds button {
+  margin-bottom: 1.5rem;
+  border-color: var(--color-sun);
+  background-color: var(--color-sun);
+  color: var(--color-background);
+  font-weight: 600;
+}

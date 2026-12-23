@@ -1,0 +1,98 @@
+[
+  {
+    "id": "mercurio",
+    "name": "Mercurio",
+    "kind": "rocky",
+    "diameterKm": 4879,
+    "massE24Kg": 0.33,
+    "distanceFromSunMKm": 57.9,
+    "orbitalPeriodDays": 88,
+    "dayLengthHours": 4222.6,
+    "gravity": 3.7,
+    "meanTemperatureC": 167
+  },
+  {
+    "id": "venere",
+    "name": "Venere",
+    "kind": "rocky",
+    "diameterKm": 12104,
+    "massE24Kg": 4.87,
+    "distanceFromSunMKm": 108.2,
+    "orbitalPeriodDays": 224.7,
+    "dayLengthHours": 2802,
+    "gravity": 8.9,
+    "meanTemperatureC": 464
+  },
+  {
+    "id": "terra",
+    "name": "Terra",
+    "kind": "rocky",
+    "diameterKm": 12756,
+    "massE24Kg": 5.97,
+    "distanceFromSunMKm": 149.6,
+    "orbitalPeriodDays": 365.2,
+    "dayLengthHours": 24,
+    "gravity": 9.8,
+    "meanTemperatureC": 15
+  },
+  {
+    "id": "marte",
+    "name": "Marte",
+    "kind": "rocky",
+    "diameterKm": 6792,
+    "massE24Kg": 0.642,
+    "distanceFromSunMKm": 228,
+    "orbitalPeriodDays": 687,
+    "dayLengthHours": 24.7,
+    "gravity": 3.7,
+    "meanTemperatureC": -65
+  },
+  {
+    "id": "giove",
+    "name": "Giove",
+    "kind": "gas-giant",
+    "diameterKm": 142984,
+    "massE24Kg": 1898,
+    "distanceFromSunMKm": 778.5,
+    "orbitalPeriodDays": 4331,
+    "dayLengthHours": 9.9,
+    "gravity": 23.1,
+    "meanTemperatureC": -110
+  },
+  {
+    "id": "saturno",
+    "name": "Saturno",
+    "kind": "gas-giant",
+    "diameterKm": 120536,
+    "massE24Kg": 568,
+    "distanceFromSunMKm": 1432,
+    "orbitalPeriodDays": 10747,
+    "dayLengthHours": 10.7,
+    "gravity": 9,
+    "meanTemperatureC": -140
+  },
+  {
+    "id": "urano",
+    "name": "Urano",
+    "kind": "ice-giant",
+    "diameterKm": 51118,
+    "massE24Kg": 86.8,
+    "distanceFromSunMKm": 2867,
+    "orbitalPeriodDays": 30589,
+    "dayLengthHours": 17.2,
+    "gravity": 8.7,
+    "meanTemperatureC": -195
+  },
+  {
+    "id": "nettuno",
+    "name": "Nettuno",
+    "kind": "ice-giant",
+    "diameterKm": 49528,
+    "massE24Kg": 102,
+    "distanceFromSunMKm": 4515,
+    "orbitalPeriodDays": 59800,
+    "dayLengthHours": 16.1,
+    "gravity": 11,
+    "meanTemperatureC": -200
+  }
+]
