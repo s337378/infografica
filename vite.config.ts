@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Il sito pubblicato sta in https://<nome-utente>.github.io/infografica/
   base: '/infografica/',
   plugins: [react()],
   test: {

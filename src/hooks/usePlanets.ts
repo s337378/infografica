@@ -1,6 +1,7 @@
 // I dati dei pianeti, caricati da public/planets.json, con lo stato del caricamento.
 import { useEffect, useState } from 'react';
 import type { Planet } from '../types.ts';
+import { publicUrl } from '../publicUrl.ts';
 
 export type PlanetsResult =
   | { status: 'loading' }
@@ -16,7 +17,7 @@ export function usePlanets(): PlanetsResult {
 
     const load = async () => {
       try {
-        const response = await fetch('/planets.json');
+        const response = await fetch(publicUrl('planets.json'));
         if (!response.ok) {
           throw new Error(`il server ha risposto ${response.status}`);
         }
@@ -41,3 +42,4 @@ export function usePlanets(): PlanetsResult {
 
   return result;
 }
+

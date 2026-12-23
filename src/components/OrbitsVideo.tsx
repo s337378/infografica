@@ -1,6 +1,7 @@
 // Il video delle orbite dei pianeti rocciosi, con un lettore che ha i suoi pulsanti.
 import { useRef, useState } from 'react';
 import { formatTime } from '../format.ts';
+import { publicUrl } from '../publicUrl.ts';
 
 export function OrbitsVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -54,7 +55,7 @@ export function OrbitsVideo() {
       <video
         ref={videoRef}
         preload="metadata"
-        poster="/media/orbite.jpg"
+        poster={publicUrl('media/orbite.jpg')}
         width={640}
         height={360}
         onPlay={() => setPlaying(true)}
@@ -62,11 +63,17 @@ export function OrbitsVideo() {
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
       >
-        <source src="/media/orbite.webm" type="video/webm" />
-        <source src="/media/orbite.mp4" type="video/mp4" />
-        <track kind="captions" src="/media/orbite.it.vtt" srcLang="it" label="Italiano" default />
+        <source src={publicUrl('media/orbite.webm')} type="video/webm" />
+        <source src={publicUrl('media/orbite.mp4')} type="video/mp4" />
+        <track
+          kind="captions"
+          src={publicUrl('media/orbite.it.vtt')}
+          srcLang="it"
+          label="Italiano"
+          default
+        />
         <p>
-          Il tuo browser non riproduce questo video. Puoi <a href="/media/orbite.mp4">scaricarlo</a>.
+          Il tuo browser non riproduce questo video. Puoi <a href={publicUrl('media/orbite.mp4')}>scaricarlo</a>.
         </p>
       </video>
       <div className="player" role="group" aria-label="Controlli del video">

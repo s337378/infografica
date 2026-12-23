@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { formatNumber } from '../format.ts';
 import type { Planet } from '../types.ts';
 import './Orbits.css';
+import { publicUrl } from '../publicUrl.ts';
 
 type OrbitsProps = {
   planets: Planet[];
@@ -76,9 +77,9 @@ export function Orbits({ planets }: OrbitsProps) {
       <h3>Il ritmo dei pianeti rocciosi</h3>
         <p>Una nota per ogni giro di Mercurio, Venere, la Terra e Marte, con un anno in otto secondi.</p>
         <audio controls preload="none">
-          <source src="/media/orbite.ogg" type="audio/ogg" />
-          <source src="/media/orbite.mp3" type="audio/mpeg" />
-          <a href="/media/orbite.mp3">Scarica l'audio</a>
+          <source src={publicUrl('media/orbite.ogg')} type="audio/ogg" />
+          <source src={publicUrl('media/orbite.mp3')} type="audio/mpeg" />
+          <a href={publicUrl('media/orbite.mp3')}>Scarica l'audio</a>
         </audio>
       </div>    
   );
